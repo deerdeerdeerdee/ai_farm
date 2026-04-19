@@ -1,0 +1,1020 @@
+openapi: 3.1.0
+info:
+  title: Agri AI Platform API
+  version: 0.2.0
+  description: v0 Demo 阶段的平台控制面 API
+servers:
+  - url: http://localhost:8000
+paths:
+  /devices:
+    post:
+      summary: 注册设备实例
+      operationId: registerDevice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceRegistration'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+    get:
+      summary: 查询设备列表
+      operationId: listDevices
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Device'
+  /devices/{device_id}:
+    get:
+      summary: 获取设备详情
+      operationId: getDevice
+      parameters:
+        - name: device_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+  /zones/{zone_id}/snapshot:
+    get:
+      summary: 获取 zone 最新快照
+      operationId: getZoneSnapshot
+      parameters:
+        - name: zone_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZoneSnapshot'
+  /zones/{zone_id}/history:
+    get:
+      summary: 查询历史时序数据
+      operationId: queryHistory
+      parameters:
+        - name: zone_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: metric
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: start
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date-time
+        - name: end
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistoryResponse'
+  /zones/{zone_id}/alerts:
+    get:
+      summary: 查询 zone 当前告警
+      operationId: listZoneAlerts
+      parameters:
+        - name: zone_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Alert'
+  /actions/propose:
+    post:
+      summary: 提交候选动作
+      operationId: proposeAction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposedAction'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProposedAction'
+  /actions/validate:
+    post:
+      summary: 校验候选动作
+      operationId: validateAction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposedAction'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationResult'
+  /actions/execute:
+    post:
+      summary: 执行已批准动作
+      operationId: executeApprovedAction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommandMessage'
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommandMessage'
+  /approval-tickets:
+    post:
+      summary: 创建审批票
+      operationId: createApprovalTicket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApprovalTicketCreate'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalTicket'
+  /approval-tickets/{ticket_id}:
+    get:
+      summary: 查询审批票
+      operationId: getApprovalTicket
+      parameters:
+        - name: ticket_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalTicket'
+  /approval-tickets/{ticket_id}/approve:
+    post:
+      summary: 批准审批票
+      operationId: approveApprovalTicket
+      parameters:
+        - name: ticket_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApprovalDecision'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalTicket'
+  /approval-tickets/{ticket_id}/reject:
+    post:
+      summary: 拒绝审批票
+      operationId: rejectApprovalTicket
+      parameters:
+        - name: ticket_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApprovalDecision'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalTicket'
+  /runs:
+    get:
+      summary: 查询闭环运行记录
+      operationId: listRuns
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AutomationRun'
+  /runs/{run_id}:
+    get:
+      summary: 查询单次闭环详情
+      operationId: getRun
+      parameters:
+        - name: run_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutomationRun'
+components:
+  schemas:
+    DeviceRegistration:
+      type: object
+      required:
+        - device_id
+        - site_id
+        - zone_id
+        - gateway_id
+        - manifest_id
+        - name
+      properties:
+        device_id:
+          type: string
+        site_id:
+          type: string
+        zone_id:
+          type: string
+        gateway_id:
+          type: string
+        manifest_id:
+          type: string
+        name:
+          type: string
+        install_location:
+          type: string
+        automation_ready:
+          type: boolean
+      additionalProperties: false
+    Device:
+      type: object
+      required:
+        - device_id
+        - site_id
+        - zone_id
+        - gateway_id
+        - manifest_id
+        - name
+        - lifecycle_status
+      properties:
+        device_id:
+          type: string
+        site_id:
+          type: string
+        zone_id:
+          type: string
+        gateway_id:
+          type: string
+        manifest_id:
+          type: string
+        name:
+          type: string
+        install_location:
+          type: string
+        automation_ready:
+          type: boolean
+        lifecycle_status:
+          type: string
+          enum:
+            - registered
+            - active
+            - disabled
+            - maintenance
+            - retired
+        last_seen_at:
+          type: string
+          format: date-time
+      additionalProperties: false
+    DeviceManifest:
+      type: object
+      required:
+        - schema_version
+        - device_class
+        - device_type
+        - model
+        - vendor
+        - transport
+        - capabilities
+        - healthcheck
+        - driver
+        - compatibility
+      properties:
+        schema_version:
+          type: string
+        device_class:
+          type: string
+          enum:
+            - sensor
+            - actuator
+            - hybrid
+            - camera
+            - gateway
+        device_type:
+          type: string
+        model:
+          type: string
+        vendor:
+          type: string
+        transport:
+          type: object
+          required:
+            - kind
+          properties:
+            kind:
+              type: string
+              enum:
+                - serial
+                - modbus
+                - gpio
+                - mqtt
+                - rtsp
+                - usb
+                - http
+                - simulator
+            config_schema_ref:
+              type: string
+          additionalProperties: true
+        capabilities:
+          type: object
+          properties:
+            telemetry:
+              type: array
+              items:
+                type: object
+                required:
+                  - name
+                  - value_type
+                  - unit
+                properties:
+                  name:
+                    type: string
+                  value_type:
+                    type: string
+                  unit:
+                    type: string
+                  range:
+                    type: array
+                    items:
+                      type: number
+                  sampling_hint_sec:
+                    type: integer
+            state:
+              type: array
+              items:
+                type: object
+                required:
+                  - name
+                  - value_type
+                properties:
+                  name:
+                    type: string
+                  value_type:
+                    type: string
+                  enum:
+                    type: array
+                    items:
+                      type: string
+            commands:
+              type: array
+              items:
+                type: object
+                required:
+                  - name
+                properties:
+                  name:
+                    type: string
+                  args_schema_ref:
+                    type: string
+            events:
+              type: array
+              items:
+                type: object
+                required:
+                  - name
+                properties:
+                  name:
+                    type: string
+                  severity:
+                    type: array
+                    items:
+                      type: string
+          additionalProperties: false
+        healthcheck:
+          type: object
+          required:
+            - kind
+          properties:
+            kind:
+              type: string
+              enum:
+                - heartbeat
+                - probe
+                - pull
+            timeout_sec:
+              type: integer
+              minimum: 1
+          additionalProperties: true
+        driver:
+          type: object
+          required:
+            - name
+            - version
+          properties:
+            name:
+              type: string
+            version:
+              type: string
+          additionalProperties: true
+        compatibility:
+          type: object
+          required:
+            - platform_manifest_min
+          properties:
+            platform_manifest_min:
+              type: string
+          additionalProperties: true
+      additionalProperties: true
+    TelemetryMessage:
+      type: object
+      required:
+        - schema_version
+        - message_id
+        - ts
+        - site_id
+        - zone_id
+        - device_id
+        - device_type
+        - measurements
+      properties:
+        schema_version:
+          type: string
+        message_id:
+          type: string
+        ts:
+          type: string
+          format: date-time
+        site_id:
+          type: string
+        zone_id:
+          type: string
+        device_id:
+          type: string
+        device_type:
+          type: string
+        measurements:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required:
+              - name
+              - value
+              - unit
+              - quality
+            properties:
+              name:
+                type: string
+              value: {}
+              unit:
+                type: string
+              quality:
+                type: string
+                enum:
+                  - good
+                  - estimated
+                  - invalid
+                  - stale
+                  - calibration_required
+              source_field:
+                type: string
+            additionalProperties: true
+      additionalProperties: false
+    StateMessage:
+      type: object
+      required:
+        - schema_version
+        - message_id
+        - ts
+        - site_id
+        - zone_id
+        - device_id
+        - device_type
+        - connection_status
+        - operating_state
+        - health_status
+      properties:
+        schema_version:
+          type: string
+        message_id:
+          type: string
+        ts:
+          type: string
+          format: date-time
+        site_id:
+          type: string
+        zone_id:
+          type: string
+        device_id:
+          type: string
+        device_type:
+          type: string
+        connection_status:
+          type: string
+          enum:
+            - online
+            - offline
+        operating_state:
+          type: string
+          enum:
+            - idle
+            - busy
+            - error
+            - calibrating
+            - upgrading
+        health_status:
+          type: string
+          enum:
+            - good
+            - warning
+            - critical
+            - unknown
+        reported_state:
+          type: object
+      additionalProperties: false
+    EventMessage:
+      type: object
+      required:
+        - specversion
+        - id
+        - source
+        - type
+        - time
+        - data
+      properties:
+        specversion:
+          type: string
+        id:
+          type: string
+        source:
+          type: string
+        type:
+          type: string
+        time:
+          type: string
+          format: date-time
+        subject:
+          type: string
+        datacontenttype:
+          type: string
+        data:
+          type: object
+      additionalProperties: true
+    CommandMessage:
+      type: object
+      required:
+        - schema_version
+        - command_id
+        - ts
+        - target_device_id
+        - command_name
+        - args
+        - ttl_sec
+        - requested_by
+        - reason
+        - idempotency_key
+      properties:
+        schema_version:
+          type: string
+        command_id:
+          type: string
+        ts:
+          type: string
+          format: date-time
+        target_device_id:
+          type: string
+        command_name:
+          type: string
+        args:
+          type: object
+        ttl_sec:
+          type: integer
+          minimum: 1
+        requested_by:
+          type: string
+        reason:
+          type: string
+        idempotency_key:
+          type: string
+      additionalProperties: false
+    CommandAckMessage:
+      type: object
+      required:
+        - schema_version
+        - command_id
+        - device_id
+        - status
+        - ts
+      properties:
+        schema_version:
+          type: string
+        command_id:
+          type: string
+        device_id:
+          type: string
+        status:
+          type: string
+          enum:
+            - accepted
+            - rejected
+            - in_progress
+            - completed
+            - failed
+        ts:
+          type: string
+          format: date-time
+        result:
+          type: object
+        error:
+          type: object
+      additionalProperties: false
+    ProposedAction:
+      type: object
+      required:
+        - diagnosis
+        - confidence
+        - proposed_actions
+        - requires_human_approval
+      properties:
+        diagnosis:
+          type: string
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+        evidence:
+          type: array
+          items:
+            type: string
+        proposed_actions:
+          type: array
+          items:
+            type: object
+            required:
+              - action
+              - target_device_id
+              - args
+            properties:
+              action:
+                type: string
+              target_device_id:
+                type: string
+              args:
+                type: object
+            additionalProperties: false
+        requires_human_approval:
+          type: boolean
+        notes:
+          type: array
+          items:
+            type: string
+      additionalProperties: false
+    ValidationResult:
+      type: object
+      required:
+        - allowed
+        - requires_human_approval
+        - reasons
+      properties:
+        allowed:
+          type: boolean
+        requires_human_approval:
+          type: boolean
+        reasons:
+          type: array
+          items:
+            type: string
+        normalized_action:
+          type:
+            - object
+            - 'null'
+          required:
+            - action
+            - target_device_id
+            - args
+          properties:
+            action:
+              type: string
+            target_device_id:
+              type: string
+            args:
+              type: object
+          additionalProperties: false
+      additionalProperties: false
+    ApprovalTicketCreate:
+      type: object
+      required:
+        - run_id
+        - site_id
+        - zone_id
+        - subject
+      properties:
+        run_id:
+          type: string
+        site_id:
+          type: string
+        zone_id:
+          type: string
+        subject:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+      additionalProperties: false
+    ApprovalDecision:
+      type: object
+      required:
+        - decided_by
+      properties:
+        decided_by:
+          type: string
+        decision_reason:
+          type: string
+      additionalProperties: false
+    ApprovalTicket:
+      type: object
+      required:
+        - approval_ticket_id
+        - run_id
+        - site_id
+        - zone_id
+        - subject
+        - status
+        - requested_at
+      properties:
+        approval_ticket_id:
+          type: string
+        run_id:
+          type: string
+        site_id:
+          type: string
+        zone_id:
+          type: string
+        subject:
+          type: string
+        status:
+          type: string
+          enum:
+            - pending
+            - approved
+            - rejected
+            - expired
+            - canceled
+        requested_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+        decided_at:
+          type: string
+          format: date-time
+        decided_by:
+          type: string
+        decision_reason:
+          type: string
+      additionalProperties: false
+    Alert:
+      type: object
+      required:
+        - alert_id
+        - site_id
+        - zone_id
+        - source_type
+        - severity
+        - status
+        - title
+        - triggered_at
+      properties:
+        alert_id:
+          type: string
+        site_id:
+          type: string
+        zone_id:
+          type: string
+        source_type:
+          type: string
+          enum:
+            - rule
+            - device_event
+            - operator
+        severity:
+          type: string
+          enum:
+            - info
+            - warning
+            - critical
+        status:
+          type: string
+          enum:
+            - open
+            - acknowledged
+            - resolved
+            - closed
+        title:
+          type: string
+        message:
+          type: string
+        evidence_json:
+          type: object
+        triggered_at:
+          type: string
+          format: date-time
+        resolved_at:
+          type: string
+          format: date-time
+      additionalProperties: false
+    AutomationRun:
+      type: object
+      required:
+        - run_id
+        - site_id
+        - zone_id
+        - trigger_type
+        - status
+        - started_at
+      properties:
+        run_id:
+          type: string
+        site_id:
+          type: string
+        zone_id:
+          type: string
+        trigger_type:
+          type: string
+          enum:
+            - rule
+            - manual
+            - scheduled
+            - replay
+        trigger_ref_id:
+          type: string
+        diagnosis:
+          type: string
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+        proposed_action_json:
+          type: object
+        validation_result_json:
+          type: object
+        approval_ticket_id:
+          type: string
+        command_id:
+          type: string
+        recheck_result_json:
+          type: object
+        status:
+          type: string
+          enum:
+            - created
+            - proposed
+            - validated
+            - waiting_approval
+            - approved
+            - executing
+            - rechecking
+            - completed
+            - aborted
+        started_at:
+          type: string
+          format: date-time
+        ended_at:
+          type: string
+          format: date-time
+      additionalProperties: false
+    TimeSeriesPoint:
+      type: object
+      required:
+        - ts
+        - value
+      properties:
+        ts:
+          type: string
+          format: date-time
+        value:
+          type: number
+        unit:
+          type: string
+        quality:
+          type: string
+      additionalProperties: false
+    HistoryResponse:
+      type: object
+      required:
+        - zone_id
+        - metric
+        - points
+      properties:
+        zone_id:
+          type: string
+        metric:
+          type: string
+        points:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimeSeriesPoint'
+      additionalProperties: false
+    ZoneSnapshot:
+      type: object
+      required:
+        - site_id
+        - zone_id
+        - captured_at
+      properties:
+        site_id:
+          type: string
+        zone_id:
+          type: string
+        captured_at:
+          type: string
+          format: date-time
+        latest_telemetry:
+          type: array
+          items:
+            $ref: '#/components/schemas/TelemetryMessage'
+        device_states:
+          type: array
+          items:
+            $ref: '#/components/schemas/StateMessage'
+        alerts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Alert'
+      additionalProperties: false

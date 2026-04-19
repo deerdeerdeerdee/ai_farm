@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/alert.schema.json",
+  "title": "Alert",
+  "type": "object",
+  "required": [
+    "alert_id",
+    "site_id",
+    "zone_id",
+    "source_type",
+    "severity",
+    "status",
+    "title",
+    "triggered_at"
+  ],
+  "properties": {
+    "alert_id": {
+      "type": "string"
+    },
+    "site_id": {
+      "type": "string"
+    },
+    "zone_id": {
+      "type": "string"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "rule",
+        "device_event",
+        "operator"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warning",
+        "critical"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "acknowledged",
+        "resolved",
+        "closed"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "evidence_json": {
+      "type": "object"
+    },
+    "triggered_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

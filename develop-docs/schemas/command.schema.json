@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/command.schema.json",
+  "title": "CommandMessage",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "command_id",
+    "ts",
+    "target_device_id",
+    "command_name",
+    "args",
+    "ttl_sec",
+    "requested_by",
+    "reason",
+    "idempotency_key"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "command_id": {
+      "type": "string"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "target_device_id": {
+      "type": "string"
+    },
+    "command_name": {
+      "type": "string"
+    },
+    "args": {
+      "type": "object"
+    },
+    "ttl_sec": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "requested_by": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "idempotency_key": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

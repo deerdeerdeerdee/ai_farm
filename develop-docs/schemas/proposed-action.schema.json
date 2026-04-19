@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/proposed-action.schema.json",
+  "title": "ProposedAction",
+  "type": "object",
+  "required": [
+    "diagnosis",
+    "confidence",
+    "proposed_actions",
+    "requires_human_approval"
+  ],
+  "properties": {
+    "diagnosis": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "proposed_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action",
+          "target_device_id",
+          "args"
+        ],
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "target_device_id": {
+            "type": "string"
+          },
+          "args": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "requires_human_approval": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/validation-result.schema.json",
+  "title": "ValidationResult",
+  "type": "object",
+  "required": [
+    "allowed",
+    "requires_human_approval",
+    "reasons"
+  ],
+  "properties": {
+    "allowed": {
+      "type": "boolean"
+    },
+    "requires_human_approval": {
+      "type": "boolean"
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "normalized_action": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "action",
+        "target_device_id",
+        "args"
+      ],
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "target_device_id": {
+          "type": "string"
+        },
+        "args": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

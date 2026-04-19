@@ -1,0 +1,245 @@
+asyncapi: 3.1.0
+info:
+  title: Agri AI Device Messaging
+  version: 0.2.0
+  description: v0 Demo 阶段的设备与平台 MQTT 消息契约
+servers:
+  localBroker:
+    host: localhost:1883
+    protocol: mqtt
+channels:
+  farm/{site_id}/{zone_id}/{device_id}/telemetry:
+    address: farm/{site_id}/{zone_id}/{device_id}/telemetry
+    messages:
+      telemetryMessage:
+        $ref: '#/components/messages/TelemetryMessage'
+  farm/{site_id}/{zone_id}/{device_id}/event:
+    address: farm/{site_id}/{zone_id}/{device_id}/event
+    messages:
+      eventMessage:
+        $ref: '#/components/messages/EventMessage'
+  farm/{site_id}/{zone_id}/{device_id}/state:
+    address: farm/{site_id}/{zone_id}/{device_id}/state
+    messages:
+      stateMessage:
+        $ref: '#/components/messages/StateMessage'
+  farm/{site_id}/{zone_id}/{device_id}/command:
+    address: farm/{site_id}/{zone_id}/{device_id}/command
+    messages:
+      commandMessage:
+        $ref: '#/components/messages/CommandMessage'
+  farm/{site_id}/{zone_id}/{device_id}/command/ack:
+    address: farm/{site_id}/{zone_id}/{device_id}/command/ack
+    messages:
+      commandAckMessage:
+        $ref: '#/components/messages/CommandAckMessage'
+components:
+  messages:
+    TelemetryMessage:
+      payload:
+        type: object
+        required:
+          - schema_version
+          - message_id
+          - ts
+          - site_id
+          - zone_id
+          - device_id
+          - device_type
+          - measurements
+        properties:
+          schema_version:
+            type: string
+          message_id:
+            type: string
+          ts:
+            type: string
+            format: date-time
+          site_id:
+            type: string
+          zone_id:
+            type: string
+          device_id:
+            type: string
+          device_type:
+            type: string
+          measurements:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              required:
+                - name
+                - value
+                - unit
+                - quality
+              properties:
+                name:
+                  type: string
+                value: {}
+                unit:
+                  type: string
+                quality:
+                  type: string
+                  enum:
+                    - good
+                    - estimated
+                    - invalid
+                    - stale
+                    - calibration_required
+                source_field:
+                  type: string
+              additionalProperties: true
+        additionalProperties: false
+    EventMessage:
+      payload:
+        type: object
+        required:
+          - specversion
+          - id
+          - source
+          - type
+          - time
+          - data
+        properties:
+          specversion:
+            type: string
+          id:
+            type: string
+          source:
+            type: string
+          type:
+            type: string
+          time:
+            type: string
+            format: date-time
+          subject:
+            type: string
+          datacontenttype:
+            type: string
+          data:
+            type: object
+        additionalProperties: true
+    StateMessage:
+      payload:
+        type: object
+        required:
+          - schema_version
+          - message_id
+          - ts
+          - site_id
+          - zone_id
+          - device_id
+          - device_type
+          - connection_status
+          - operating_state
+          - health_status
+        properties:
+          schema_version:
+            type: string
+          message_id:
+            type: string
+          ts:
+            type: string
+            format: date-time
+          site_id:
+            type: string
+          zone_id:
+            type: string
+          device_id:
+            type: string
+          device_type:
+            type: string
+          connection_status:
+            type: string
+            enum:
+              - online
+              - offline
+          operating_state:
+            type: string
+            enum:
+              - idle
+              - busy
+              - error
+              - calibrating
+              - upgrading
+          health_status:
+            type: string
+            enum:
+              - good
+              - warning
+              - critical
+              - unknown
+          reported_state:
+            type: object
+        additionalProperties: false
+    CommandMessage:
+      payload:
+        type: object
+        required:
+          - schema_version
+          - command_id
+          - ts
+          - target_device_id
+          - command_name
+          - args
+          - ttl_sec
+          - requested_by
+          - reason
+          - idempotency_key
+        properties:
+          schema_version:
+            type: string
+          command_id:
+            type: string
+          ts:
+            type: string
+            format: date-time
+          target_device_id:
+            type: string
+          command_name:
+            type: string
+          args:
+            type: object
+          ttl_sec:
+            type: integer
+            minimum: 1
+          requested_by:
+            type: string
+          reason:
+            type: string
+          idempotency_key:
+            type: string
+        additionalProperties: false
+    CommandAckMessage:
+      payload:
+        type: object
+        required:
+          - schema_version
+          - command_id
+          - device_id
+          - status
+          - ts
+        properties:
+          schema_version:
+            type: string
+          command_id:
+            type: string
+          device_id:
+            type: string
+          status:
+            type: string
+            enum:
+              - accepted
+              - rejected
+              - in_progress
+              - completed
+              - failed
+          ts:
+            type: string
+            format: date-time
+          result:
+            type: object
+          error:
+            type: object
+        additionalProperties: false

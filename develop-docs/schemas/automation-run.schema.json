@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/automation-run.schema.json",
+  "title": "AutomationRun",
+  "type": "object",
+  "required": [
+    "run_id",
+    "site_id",
+    "zone_id",
+    "trigger_type",
+    "status",
+    "started_at"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "site_id": {
+      "type": "string"
+    },
+    "zone_id": {
+      "type": "string"
+    },
+    "trigger_type": {
+      "type": "string",
+      "enum": [
+        "rule",
+        "manual",
+        "scheduled",
+        "replay"
+      ]
+    },
+    "trigger_ref_id": {
+      "type": "string"
+    },
+    "diagnosis": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "proposed_action_json": {
+      "type": "object"
+    },
+    "validation_result_json": {
+      "type": "object"
+    },
+    "approval_ticket_id": {
+      "type": "string"
+    },
+    "command_id": {
+      "type": "string"
+    },
+    "recheck_result_json": {
+      "type": "object"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "created",
+        "proposed",
+        "validated",
+        "waiting_approval",
+        "approved",
+        "executing",
+        "rechecking",
+        "completed",
+        "aborted"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

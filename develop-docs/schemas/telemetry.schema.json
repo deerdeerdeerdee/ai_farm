@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/telemetry.schema.json",
+  "title": "TelemetryMessage",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "message_id",
+    "ts",
+    "site_id",
+    "zone_id",
+    "device_id",
+    "device_type",
+    "measurements"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "message_id": {
+      "type": "string"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "site_id": {
+      "type": "string"
+    },
+    "zone_id": {
+      "type": "string"
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "device_type": {
+      "type": "string"
+    },
+    "measurements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "value",
+          "unit",
+          "quality"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {},
+          "unit": {
+            "type": "string"
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "good",
+              "estimated",
+              "invalid",
+              "stale",
+              "calibration_required"
+            ]
+          },
+          "source_field": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

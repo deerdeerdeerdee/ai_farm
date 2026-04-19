@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/state.schema.json",
+  "title": "StateMessage",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "message_id",
+    "ts",
+    "site_id",
+    "zone_id",
+    "device_id",
+    "device_type",
+    "connection_status",
+    "operating_state",
+    "health_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "message_id": {
+      "type": "string"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "site_id": {
+      "type": "string"
+    },
+    "zone_id": {
+      "type": "string"
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "device_type": {
+      "type": "string"
+    },
+    "connection_status": {
+      "type": "string",
+      "enum": [
+        "online",
+        "offline"
+      ]
+    },
+    "operating_state": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "busy",
+        "error",
+        "calibrating",
+        "upgrading"
+      ]
+    },
+    "health_status": {
+      "type": "string",
+      "enum": [
+        "good",
+        "warning",
+        "critical",
+        "unknown"
+      ]
+    },
+    "reported_state": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

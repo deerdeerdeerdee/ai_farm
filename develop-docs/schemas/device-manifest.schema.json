@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/device-manifest.schema.json",
+  "title": "DeviceManifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "device_class",
+    "device_type",
+    "model",
+    "vendor",
+    "transport",
+    "capabilities",
+    "healthcheck",
+    "driver",
+    "compatibility"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "device_class": {
+      "type": "string",
+      "enum": [
+        "sensor",
+        "actuator",
+        "hybrid",
+        "camera",
+        "gateway"
+      ]
+    },
+    "device_type": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "vendor": {
+      "type": "string"
+    },
+    "transport": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "serial",
+            "modbus",
+            "gpio",
+            "mqtt",
+            "rtsp",
+            "usb",
+            "http",
+            "simulator"
+          ]
+        },
+        "config_schema_ref": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "telemetry": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "value_type",
+              "unit"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value_type": {
+                "type": "string",
+                "enum": [
+                  "number",
+                  "integer",
+                  "string",
+                  "boolean",
+                  "object",
+                  "array"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "range": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "sampling_hint_sec": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "state": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "value_type"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value_type": {
+                "type": "string",
+                "enum": [
+                  "number",
+                  "integer",
+                  "string",
+                  "boolean",
+                  "object",
+                  "array"
+                ]
+              },
+              "enum": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "args_schema_ref": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "healthcheck": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "heartbeat",
+            "probe",
+            "pull"
+          ]
+        },
+        "timeout_sec": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "driver": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "compatibility": {
+      "type": "object",
+      "required": [
+        "platform_manifest_min"
+      ],
+      "properties": {
+        "platform_manifest_min": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

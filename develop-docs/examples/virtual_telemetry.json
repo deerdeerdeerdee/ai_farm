@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "message_id": "01HDEMO001",
+  "ts": "2026-04-15T14:30:00+08:00",
+  "site_id": "demo-site",
+  "zone_id": "pot-a",
+  "device_id": "virtual-soil-001",
+  "device_type": "soil_moisture_sensor",
+  "measurements": [
+    {
+      "name": "soil_moisture",
+      "value": 37.2,
+      "unit": "percent",
+      "quality": "good"
+    },
+    {
+      "name": "air_temperature",
+      "value": 26.4,
+      "unit": "celsius",
+      "quality": "good"
+    }
+  ]
+}

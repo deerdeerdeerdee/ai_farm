@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "message_id": "st_demo_001",
+  "ts": "2026-04-15T14:31:02+08:00",
+  "site_id": "demo-site",
+  "zone_id": "pot-a",
+  "device_id": "virtual-pump-001",
+  "device_type": "water_pump",
+  "connection_status": "online",
+  "operating_state": "idle",
+  "health_status": "good",
+  "reported_state": {
+    "pump_status": "idle"
+  }
+}
